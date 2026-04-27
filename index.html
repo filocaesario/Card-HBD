@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Ulang Tahun Eksklusif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Background particles -->
+    <div class="particle-field" id="tulipField"></div>
+    <div class="heart-field" id="heartField"></div>
+    <div class="sparkle-field" id="sparkleField"></div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="Semua Aku Dirayakan - Nadin Amizah Lirik Lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle" title="Putar Lagu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-play">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-pause" style="display:none;">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+    </button>
+
+    <div class="container">
+
+        <!-- STAGE 0: Name Input -->
+        <div id="stage-name" class="stage active">
+            <div class="luxury-title">Selamat Datang</div>
+            <div class="subtitle-kecil">Sebuah kejutan istimewa menantimu</div>
+            
+            <div class="name-card">
+                <div class="name-tulip">
+                    <svg viewBox="0 0 120 140" class="luxury-tulip-svg">
+                        <defs>
+                            <linearGradient id="tulipGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#a52a2a;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#800000;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#4a0404;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="tulipGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#d4a5a5;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#a52a2a;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6b8e23;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2e5a1c;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Stem -->
+                        <path d="M60 130 Q65 100 60 70" stroke="#4a7c2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <!-- Left leaf -->
+                        <path d="M60 110 Q30 100 25 80 Q35 95 60 100" fill="url(#leafGrad)" opacity="0.9"/>
+                        <!-- Right leaf -->
+                        <path d="M60 105 Q90 95 95 75 Q85 90 60 95" fill="url(#leafGrad)" opacity="0.9"/>
+                        <!-- Back petals -->
+                        <path d="M60 70 C40 55 30 35 40 25 C50 15 60 30 60 30 C60 30 70 15 80 25 C90 35 80 55 60 70" fill="url(#tulipGrad2)" stroke="#d4af37" stroke-width="0.5"/>
+                        <!-- Left front petal -->
+                        <path d="M60 70 C45 60 35 40 42 28 C48 18 58 35 60 45 C62 35 72 18 78 28 C85 40 75 60 60 70" fill="url(#tulipGrad1)" stroke="#f4e4a6" stroke-width="0.8"/>
+                        <!-- Center petal -->
+                        <path d="M60 75 C50 65 45 45 52 32 C57 22 60 35 60 35 C60 35 63 22 68 32 C75 45 70 65 60 75" fill="#800000" stroke="#d4af37" stroke-width="1"/>
+                        <!-- Gold accents -->
+                        <path d="M50 35 Q55 45 58 55" stroke="#d4af37" stroke-width="1" fill="none" opacity="0.6"/>
+                        <path d="M70 35 Q65 45 62 55" stroke="#d4af37" stroke-width="1" fill="none" opacity="0.6"/>
+                        <circle cx="60" cy="50" r="3" fill="#d4af37" opacity="0.4"/>
+                    </svg>
+                </div>
+                <label class="name-label">Siapa nama orang spesial hari ini?</label>
+                <input type="text" id="nameInput" class="name-input" placeholder="Ketik nama di sini..." maxlength="20">
+                <button class="name-btn" id="nameBtn">Lanjutkan</button>
+            </div>
+        </div>
+
+        <!-- STAGE 1: Gift Box -->
+        <div id="stage-gift" class="stage">
+            <div class="luxury-title" id="giftTitle">Selamat Ulang Tahun</div>
+            <div class="subtitle-kecil">Klik kadonya untuk membuka kejutan</div>
+            
+            <div class="gift-wrapper" id="giftBox">
+                <div class="gift-box">
+                    <div class="gift-face front">
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
+                        <div class="luxury-tulip-center">
+                            <svg viewBox="0 0 60 70" class="mini-tulip">
+                                <path d="M30 60 Q32 45 30 35" stroke="#4a7c2a" stroke-width="2" fill="none"/>
+                                <path d="M30 35 C20 25 15 15 22 10 C28 5 30 15 30 15 C30 15 32 5 38 10 C45 15 40 25 30 35" fill="#a52a2a" stroke="#d4af37" stroke-width="0.5"/>
+                                <path d="M30 38 C23 32 20 22 25 15" stroke="#d4af37" stroke-width="0.5" fill="none" opacity="0.7"/>
+                            </svg>
+                        </div>
+                        <div class="bow">
+                            <div class="bow-loop left"></div>
+                            <div class="bow-loop right"></div>
+                            <div class="bow-knot"></div>
+                        </div>
+                    </div>
+                    <div class="gift-face back"></div>
+                    <div class="gift-face left"></div>
+                    <div class="gift-face right"></div>
+                    <div class="gift-face top">
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
+                    </div>
+                </div>
+                <div class="gift-shadow"></div>
+            </div>
+
+            <div class="tulip-decor">
+                <svg viewBox="0 0 50 60" class="tulip-icon-svg"><use href="#luxury-tulip"/></svg>
+                <svg viewBox="0 0 50 60" class="tulip-icon-svg"><use href="#luxury-tulip"/></svg>
+                <svg viewBox="0 0 50 60" class="tulip-icon-svg"><use href="#luxury-tulip"/></svg>
+            </div>
+        </div>
+
+        <!-- STAGE 2: Envelope -->
+        <div id="stage-envelope" class="stage">
+            <button class="back-btn" data-target="stage-gift">&#8592; Kembali ke Kado</button>
+            
+            <div class="envelope-container" id="envelope">
+                <div class="envelope-body">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">
+                        <svg viewBox="0 0 40 40" class="seal-tulip">
+                            <path d="M20 30 Q22 20 20 15" stroke="#4a7c2a" stroke-width="1.5" fill="none"/>
+                            <path d="M20 15 C14 10 12 5 16 3 C19 1 20 6 20 6 C20 6 21 1 24 3 C28 5 26 10 20 15" fill="#800000" stroke="#d4af37" stroke-width="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="envelope-pocket"></div>
+                </div>
+                <div class="click-hint">Klik untuk membuka surat</div>
+            </div>
+        </div>
+
+        <!-- STAGE 3: Letter Card -->
+        <div id="stage-letter" class="stage">
+            <button class="back-btn" data-target="stage-envelope">&#8592; Kembali ke Amplop</button>
+            
+            <div class="letter-card" id="letterCard">
+                <div class="letter-border">
+                    <div class="corner-tulip top-left">
+                        <svg viewBox="0 0 120 140" class="tulip-svg-large">
+                            <path d="M60 130 Q65 100 60 70" stroke="#4a7c2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M60 110 Q30 100 25 80 Q35 95 60 100" fill="url(#leafGrad)" opacity="0.9"/>
+                            <path d="M60 105 Q90 95 95 75 Q85 90 60 95" fill="url(#leafGrad)" opacity="0.9"/>
+                            <path d="M60 70 C40 55 30 35 40 25 C50 15 60 30 60 30 C60 30 70 15 80 25 C90 35 80 55 60 70" fill="url(#tulipGrad2)" stroke="#d4af37" stroke-width="0.5"/>
+                            <path d="M60 70 C45 60 35 40 42 28 C48 18 58 35 60 45 C62 35 72 18 78 28 C85 40 75 60 60 70" fill="url(#tulipGrad1)" stroke="#f4e4a6" stroke-width="0.8"/>
+                            <path d="M60 75 C50 65 45 45 52 32 C57 22 60 35 60 35 C60 35 63 22 68 32 C75 45 70 65 60 75" fill="#800000" stroke="#d4af37" stroke-width="1"/>
+                            <path d="M50 35 Q55 45 58 55" stroke="#d4af37" stroke-width="1" fill="none" opacity="0.6"/>
+                            <path d="M70 35 Q65 45 62 55" stroke="#d4af37" stroke-width="1" fill="none" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="corner-tulip bottom-right">
+                        <svg viewBox="0 0 120 140" class="tulip-svg-large" style="transform: scaleX(-1);">
+                            <path d="M60 130 Q65 100 60 70" stroke="#4a7c2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M60 110 Q30 100 25 80 Q35 95 60 100" fill="url(#leafGrad)" opacity="0.9"/>
+                            <path d="M60 105 Q90 95 95 75 Q85 90 60 95" fill="url(#leafGrad)" opacity="0.9"/>
+                            <path d="M60 70 C40 55 30 35 40 25 C50 15 60 30 60 30 C60 30 70 15 80 25 C90 35 80 55 60 70" fill="url(#tulipGrad2)" stroke="#d4af37" stroke-width="0.5"/>
+                            <path d="M60 70 C45 60 35 40 42 28 C48 18 58 35 60 45 C62 35 72 18 78 28 C85 40 75 60 60 70" fill="url(#tulipGrad1)" stroke="#f4e4a6" stroke-width="0.8"/>
+                            <path d="M60 75 C50 65 45 45 52 32 C57 22 60 35 60 35 C60 35 63 22 68 32 C75 45 70 65 60 75" fill="#800000" stroke="#d4af37" stroke-width="1"/>
+                        </svg>
+                    </div>
+
+                    <div class="letter-header">
+                        <div class="header-line"></div>
+                        <div class="header-text">With Love</div>
+                        <div class="header-line"></div>
+                    </div>
+
+                    <h1 class="letter-title">Selamat Ulang Tahun</h1>
+                    
+                    <!-- CSS Cake -->
+                    <div class="cake-container">
+                        <div class="cake">
+                            <div class="cake-top">
+                                <div class="icing"></div>
+                                <div class="candle">
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="candle" style="left: 30%;">
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="candle" style="left: 70%;">
+                                    <div class="flame"></div>
+                                </div>
+                            </div>
+                            <div class="cake-body">
+                                <div class="layer layer1"></div>
+                                <div class="layer layer2"></div>
+                                <div class="layer layer3"></div>
+                            </div>
+                            <div class="cake-plate"></div>
+                        </div>
+                    </div>
+
+                    <div class="letter-content">
+                        <p class="dear-text" id="dearText">Untuk Seseorang yang Spesial,</p>
+                        
+                        <div class="wish-text" id="wishText">
+                            <p>Di hari istimewa ini, semoga setiap momen dipenuhi dengan kebahagiaan yang melimpah, tawa yang tak pernah pudar, dan cinta yang terus bertumbuh bagaikan bunga tulip di musim semi.</p>
+                            <p>Semoga langkahmu selalu diberkahi, impian-impianmu satu per satu menjadi kenyataan, dan hatimu selalu dipenuhi kedamaian.</p>
+                            <p>Terima kasih telah menjadi bagian indah dalam hidup ini. Kamu luar biasa, dan kamu pantas mendapatkan segala hal terbaik di dunia.</p>
+                        </div>
+
+                        <div class="closing">
+                            <p>Dengan cinta dan doa terbaik,</p>
+                            <p class="signature">Seseorang yang Menyayangimu</p>
+                        </div>
+                    </div>
+
+                    <div class="letter-footer">
+                        <div class="footer-tulips">
+                            <svg viewBox="0 0 40 48" class="footer-tulip-svg"><use href="#luxury-tulip"/></svg>
+                            <svg viewBox="0 0 40 48" class="footer-tulip-svg"><use href="#luxury-tulip"/></svg>
+                            <svg viewBox="0 0 40 48" class="footer-tulip-svg"><use href="#luxury-tulip"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Shared SVG Definitions -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#6b8e23;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2e5a1c;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="tulipGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#a52a2a;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#800000;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#4a0404;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="tulipGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#d4a5a5;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#a52a2a;stop-opacity:1" />
+            </linearGradient>
+            <g id="luxury-tulip">
+                <path d="M20 45 Q21 35 20 25" stroke="#4a7c2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M20 38 Q8 32 6 22 Q12 30 20 32" fill="url(#leafGrad)" opacity="0.9"/>
+                <path d="M20 36 Q32 30 34 20 Q28 28 20 30" fill="url(#leafGrad)" opacity="0.9"/>
+                <path d="M20 25 C12 18 8 10 14 6 C18 2 20 10 20 10 C20 10 22 2 26 6 C32 10 28 18 20 25" fill="url(#tulipGrad2)" stroke="#d4af37" stroke-width="0.3"/>
+                <path d="M20 25 C14 20 10 12 15 7 C19 3 20 12 20 12 C20 12 21 3 25 7 C30 12 26 20 20 25" fill="url(#tulipGrad1)" stroke="#f4e4a6" stroke-width="0.4"/>
+                <path d="M20 28 C14 22 12 14 16 8 C19 4 20 12 20 12 C20 12 21 4 24 8 C28 14 26 22 20 28" fill="#800000" stroke="#d4af37" stroke-width="0.5"/>
+            </g>
+        </defs>
+    </svg>
+
+    <script src="scrpit.js"></script>
+</body>
+</html>
+
